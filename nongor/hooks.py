@@ -6,6 +6,19 @@ app_email = "dev@butterfly.example"
 app_license = "Proprietary"
 required_apps = ["butterfly_core"]
 
+app_home = "/desk/nongor"
+
+# Shows the app on the /apps screen (and as an App icon on the Desktop Icons page).
+add_to_apps_screen = [
+	{
+		"name": "nongor",
+		"logo": "/assets/nongor/images/nongor-logo.svg",
+		"title": "Nongor",
+		"route": app_home,
+		"sequence_id": 20,
+	}
+]
+
 # Protected by butterfly_core (Nongor A19): triggers, hash chain, locked copy, replay.
 insert_only_doctypes = ["Nongor Cost Event", "Nongor Cost Event Allocation", "Nongor Audit Log", "Nongor Approval Event"]
 
