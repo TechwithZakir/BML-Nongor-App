@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "facility_id",
+  "limit",
+  "facility_type",
+  "bank_loan_ref",
+  "currency_code",
+  "principal_fcy",
+  "principal_bdt",
+  "outstanding_bdt",
+  "start_date",
+  "maturity_date",
+  "interest_rate_pct",
+  "status",
+  "last_synced_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "facility_id",
+   "fieldtype": "Data",
+   "label": "Facility ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "e.g. LTR-0123, OD-0007 (issued by banking software)"
+  },
+  {
+   "fieldname": "limit",
+   "fieldtype": "Link",
+   "label": "Limit",
+   "options": "Nongor Bank Limit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "facility_type",
+   "fieldtype": "Data",
+   "label": "Facility type",
+   "reqd": 1,
+   "description": "LTR | UPAS | TIME_LOAN | OD_CC | DEFERRED"
+  },
+  {
+   "fieldname": "bank_loan_ref",
+   "fieldtype": "Data",
+   "label": "Bank loan ref",
+   "description": "bank's own loan reference"
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Link",
+   "label": "Currency code",
+   "options": "Nongor Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "principal_fcy",
+   "fieldtype": "Currency",
+   "label": "Principal FCY",
+   "options": "currency_code"
+  },
+  {
+   "fieldname": "principal_bdt",
+   "fieldtype": "Currency",
+   "label": "Principal BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "outstanding_bdt",
+   "fieldtype": "Currency",
+   "label": "Outstanding BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity date",
+   "description": "NULL for OD/CC lines"
+  },
+  {
+   "fieldname": "interest_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Interest rate %"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "ACTIVE\nREPAID\nOVERDUE\nCLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_synced_at",
+   "fieldtype": "Datetime",
+   "label": "Last synced AT"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Facility",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:facility_id",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table fin.Facility."
+}

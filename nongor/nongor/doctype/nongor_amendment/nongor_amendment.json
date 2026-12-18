@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lc",
+  "amendment_seq",
+  "amendment_no",
+  "amendment_class",
+  "reason",
+  "old_amount_fcy",
+  "new_amount_fcy",
+  "old_tenor_days",
+  "new_tenor_days",
+  "old_expiry_date",
+  "new_expiry_date",
+  "old_latest_shipment_date",
+  "new_latest_shipment_date",
+  "other_changes_json",
+  "bank_charges_est_bdt",
+  "status",
+  "sommoti_request_no",
+  "bank_amendment_ref",
+  "effective_date",
+  "amendment_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "lc",
+   "fieldtype": "Link",
+   "label": "LC",
+   "options": "Nongor LC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amendment_seq",
+   "fieldtype": "Int",
+   "label": "Amendment seq",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amendment_no",
+   "fieldtype": "Data",
+   "label": "Amendment No",
+   "reqd": 1,
+   "unique": 1,
+   "description": "<LcNo>-A01"
+  },
+  {
+   "fieldname": "amendment_class",
+   "fieldtype": "Select",
+   "label": "Amendment class",
+   "options": "VALUE_TENOR_UP\nVALUE_DOWN\nTERMS_ONLY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1
+  },
+  {
+   "fieldname": "old_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Old amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "new_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "New amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "old_tenor_days",
+   "fieldtype": "Int",
+   "label": "Old tenor days"
+  },
+  {
+   "fieldname": "new_tenor_days",
+   "fieldtype": "Int",
+   "label": "New tenor days"
+  },
+  {
+   "fieldname": "old_expiry_date",
+   "fieldtype": "Date",
+   "label": "Old expiry date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "new_expiry_date",
+   "fieldtype": "Date",
+   "label": "New expiry date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "old_latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "Old latest shipment date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "new_latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "New latest shipment date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "other_changes_json",
+   "fieldtype": "JSON",
+   "label": "Other changes json",
+   "description": "ports, documents, clauses: [{field, old, new}]"
+  },
+  {
+   "fieldname": "bank_charges_est_bdt",
+   "fieldtype": "Currency",
+   "label": "Bank charges est BDT"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "DRAFT\nIN_APPROVAL\nRETURNED\nAPPROVED\nREJECTED\nSENT_TO_BANK\nEFFECTIVE\nWITHDRAWN",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sommoti_request_no",
+   "fieldtype": "Data",
+   "label": "Sommoti request No"
+  },
+  {
+   "fieldname": "bank_amendment_ref",
+   "fieldtype": "Data",
+   "label": "Bank amendment ref"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective date"
+  },
+  {
+   "fieldname": "amendment_lines",
+   "fieldtype": "Table",
+   "label": "Amendment lines",
+   "options": "Nongor Amendment Line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Amendment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:amendment_no",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table lc.Amendment."
+}

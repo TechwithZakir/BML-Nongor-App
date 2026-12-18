@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bank_txn",
+  "reason",
+  "raised_at",
+  "due_by",
+  "suggested_cost_pool_id",
+  "suggested_component",
+  "suggestion_confidence",
+  "agent_run_id",
+  "status",
+  "cleared_by",
+  "cleared_at",
+  "resolution",
+  "cost_event_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_txn",
+   "fieldtype": "Link",
+   "label": "Bank Txn",
+   "options": "Nongor Bank Transaction",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Reason",
+   "options": "NO_LC_REF\nNO_FACILITY\nAMOUNT_MISMATCH\nUNKNOWN_COMPONENT\nFUNDING_PENDING",
+   "reqd": 1
+  },
+  {
+   "fieldname": "raised_at",
+   "fieldtype": "Datetime",
+   "label": "Raised AT"
+  },
+  {
+   "fieldname": "due_by",
+   "fieldtype": "Date",
+   "label": "Due by",
+   "reqd": 1,
+   "description": "+1 working day; > 3 days -> Head of Finance"
+  },
+  {
+   "fieldname": "suggested_cost_pool_id",
+   "fieldtype": "Data",
+   "label": "Suggested cost pool ID",
+   "description": "from the suspense-matching agent"
+  },
+  {
+   "fieldname": "suggested_component",
+   "fieldtype": "Data",
+   "label": "Suggested component"
+  },
+  {
+   "fieldname": "suggestion_confidence",
+   "fieldtype": "Float",
+   "label": "Suggestion confidence",
+   "precision": "3"
+  },
+  {
+   "fieldname": "agent_run_id",
+   "fieldtype": "Data",
+   "label": "Agent run ID"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "OPEN\nCLEARED\nESCALATED"
+  },
+  {
+   "fieldname": "cleared_by",
+   "fieldtype": "Data",
+   "label": "Cleared by"
+  },
+  {
+   "fieldname": "cleared_at",
+   "fieldtype": "Datetime",
+   "label": "Cleared AT"
+  },
+  {
+   "fieldname": "resolution",
+   "fieldtype": "Small Text",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "cost_event_id",
+   "fieldtype": "Data",
+   "label": "Cost event ID"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Suspense Item",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table fin.SuspenseItem."
+}

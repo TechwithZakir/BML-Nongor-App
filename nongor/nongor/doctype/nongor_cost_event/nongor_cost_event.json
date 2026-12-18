@@ -1,0 +1,345 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cost_pool_id",
+  "component_code",
+  "cost_class",
+  "is_landed_cost",
+  "event_date",
+  "currency_code",
+  "amount_fcy",
+  "fx_rate_applied",
+  "amount_bdt",
+  "funding_source_type",
+  "facility_id",
+  "own_fund_account_id",
+  "bank_txn_id",
+  "lc_id",
+  "po_no",
+  "amendment_id",
+  "shipment_id",
+  "boe_id",
+  "boe_line_id",
+  "clearing_bill_id",
+  "payment_request_id",
+  "claim_id",
+  "external_ref",
+  "is_reversal",
+  "reverses_cost_event_id",
+  "reason",
+  "backdate_approved_by",
+  "source_system",
+  "posted_by",
+  "posted_at",
+  "correlation_id",
+  "chain_section",
+  "chain_seq",
+  "prev_hash",
+  "row_hash",
+  "locked_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "cost_pool_id",
+   "fieldtype": "Data",
+   "label": "Cost pool ID",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "component_code",
+   "fieldtype": "Data",
+   "label": "Component code",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_class",
+   "fieldtype": "Data",
+   "label": "Cost class",
+   "reqd": 1,
+   "description": "copied from ref.CostComponent at posting time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_landed_cost",
+   "fieldtype": "Check",
+   "label": "Is landed cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "event_date",
+   "fieldtype": "Date",
+   "label": "Event date",
+   "reqd": 1,
+   "description": "business date (back-dating > 2 days needs Finance approval)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Amount FCY",
+   "options": "currency_code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fx_rate_applied",
+   "fieldtype": "Float",
+   "label": "FX rate applied",
+   "precision": "3",
+   "description": "bank's rate on the day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount BDT",
+   "reqd": 1,
+   "description": "signed: + cost, - credit/refund/reversal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "funding_source_type",
+   "fieldtype": "Data",
+   "label": "Funding source type",
+   "description": "OWN_FUND | FACILITY | NONE (for recoverable taxes paid via facility still tagged)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "facility_id",
+   "fieldtype": "Data",
+   "label": "Facility ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "own_fund_account_id",
+   "fieldtype": "Data",
+   "label": "Own fund account ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bank_txn_id",
+   "fieldtype": "Data",
+   "label": "Bank Txn ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lc_id",
+   "fieldtype": "Data",
+   "label": "LC ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "po_no",
+   "fieldtype": "Data",
+   "label": "PO No",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amendment_id",
+   "fieldtype": "Data",
+   "label": "Amendment ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "shipment_id",
+   "fieldtype": "Data",
+   "label": "Shipment ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "boe_id",
+   "fieldtype": "Data",
+   "label": "BoE ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "boe_line_id",
+   "fieldtype": "Data",
+   "label": "BoE line ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "clearing_bill_id",
+   "fieldtype": "Data",
+   "label": "Clearing bill ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_request_id",
+   "fieldtype": "Data",
+   "label": "Payment request ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "claim_id",
+   "fieldtype": "Data",
+   "label": "Claim ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_ref",
+   "fieldtype": "Data",
+   "label": "External ref",
+   "description": "vendor invoice / cover note / claim ref",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_reversal",
+   "fieldtype": "Check",
+   "label": "Is reversal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reverses_cost_event_id",
+   "fieldtype": "Data",
+   "label": "Reverses cost event ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "description": "mandatory for reversals",
+   "read_only": 1
+  },
+  {
+   "fieldname": "backdate_approved_by",
+   "fieldtype": "Data",
+   "label": "Backdate approved by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_system",
+   "fieldtype": "Data",
+   "label": "Source system",
+   "reqd": 1,
+   "description": "APP | BANKING | MIGRATION",
+   "read_only": 1
+  },
+  {
+   "fieldname": "posted_by",
+   "fieldtype": "Data",
+   "label": "Posted by",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "posted_at",
+   "fieldtype": "Datetime",
+   "label": "Posted AT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "correlation_id",
+   "fieldtype": "Data",
+   "label": "Correlation ID",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "chain_section",
+   "fieldtype": "Section Break",
+   "label": "Audit chain",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "chain_seq",
+   "fieldtype": "Int",
+   "label": "Chain seq",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "prev_hash",
+   "fieldtype": "Data",
+   "label": "Prev hash",
+   "read_only": 1,
+   "no_copy": 1,
+   "length": 64
+  },
+  {
+   "fieldname": "row_hash",
+   "fieldtype": "Data",
+   "label": "Row hash",
+   "read_only": 1,
+   "no_copy": 1,
+   "length": 64
+  },
+  {
+   "fieldname": "locked_ref",
+   "fieldtype": "Data",
+   "label": "Locked copy",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Cost Event",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table fin.CostEvent.",
+ "in_create": 1,
+ "read_only": 1,
+ "allow_rename": 0,
+ "track_seen": 0,
+ "track_views": 0
+}

@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "alert_code",
+  "alert_name",
+  "trigger_desc",
+  "offsets_days",
+  "use_working_days",
+  "recipient_roles",
+  "escalation_role",
+  "escalate_at_days",
+  "send_to_cockpit",
+  "severity",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "alert_code",
+   "fieldtype": "Data",
+   "label": "Alert code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "alert_name",
+   "fieldtype": "Data",
+   "label": "Alert name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trigger_desc",
+   "fieldtype": "Small Text",
+   "label": "Trigger desc",
+   "reqd": 1
+  },
+  {
+   "fieldname": "offsets_days",
+   "fieldtype": "Data",
+   "label": "Offsets days",
+   "description": "CSV of day offsets before due date, e.g. '30,15,7,1'"
+  },
+  {
+   "fieldname": "use_working_days",
+   "fieldtype": "Check",
+   "label": "Use working days"
+  },
+  {
+   "fieldname": "recipient_roles",
+   "fieldtype": "Data",
+   "label": "Recipient roles",
+   "length": 200,
+   "reqd": 1,
+   "description": "CSV of role codes"
+  },
+  {
+   "fieldname": "escalation_role",
+   "fieldtype": "Data",
+   "label": "Escalation role"
+  },
+  {
+   "fieldname": "escalate_at_days",
+   "fieldtype": "Int",
+   "label": "Escalate AT days"
+  },
+  {
+   "fieldname": "send_to_cockpit",
+   "fieldtype": "Check",
+   "label": "Send to cockpit"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "label": "Severity",
+   "options": "INFO\nWARN\nCRITICAL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Alert Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:alert_code",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table ref.AlertRule."
+}

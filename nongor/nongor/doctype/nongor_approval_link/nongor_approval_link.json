@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "request_type_code",
+  "entity_type",
+  "entity_id",
+  "revision",
+  "submission_key",
+  "sommoti_request_no",
+  "routing_fields_json",
+  "summary_card_json",
+  "status",
+  "approved_amount",
+  "final_outcome_at",
+  "carried_out",
+  "not_carried_out_reason",
+  "carried_out_reported_at",
+  "submitted_by",
+  "submitted_at",
+  "last_event_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "request_type_code",
+   "fieldtype": "Select",
+   "label": "Request type code",
+   "options": "LC.OPEN\nLC.AMEND.VALUE\nLC.AMEND.TERMS\nLC.DISCREPANCY\nLC.DRAWDOWN\nLC.WAIVER\nLC.CLOSE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entity_type",
+   "fieldtype": "Data",
+   "label": "Entity type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entity_id",
+   "fieldtype": "Data",
+   "label": "Entity ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "reqd": 1,
+   "description": "resubmission after RETURNED = new revision, same request no"
+  },
+  {
+   "fieldname": "submission_key",
+   "fieldtype": "Data",
+   "label": "Submission key",
+   "reqd": 1,
+   "unique": 1,
+   "description": "idempotency"
+  },
+  {
+   "fieldname": "sommoti_request_no",
+   "fieldtype": "Data",
+   "label": "Sommoti request No"
+  },
+  {
+   "fieldname": "routing_fields_json",
+   "fieldtype": "JSON",
+   "label": "Routing fields json",
+   "reqd": 1
+  },
+  {
+   "fieldname": "summary_card_json",
+   "fieldtype": "JSON",
+   "label": "Summary card json",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "PENDING_SUBMIT\nSUBMITTED\nIN_PROGRESS\nAPPROVED\nAPPROVED_LOWER\nRETURNED\nREJECTED\nWITHDRAWN\nLAPSED\nSUBMIT_FAILED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_amount",
+   "fieldtype": "Currency",
+   "label": "Approved amount"
+  },
+  {
+   "fieldname": "final_outcome_at",
+   "fieldtype": "Datetime",
+   "label": "Final outcome AT"
+  },
+  {
+   "fieldname": "carried_out",
+   "fieldtype": "Check",
+   "label": "Carried out",
+   "description": "reported back to Sommoti within 1 working day (8.4)"
+  },
+  {
+   "fieldname": "not_carried_out_reason",
+   "fieldtype": "Small Text",
+   "label": "Not carried out reason"
+  },
+  {
+   "fieldname": "carried_out_reported_at",
+   "fieldtype": "Datetime",
+   "label": "Carried out reported AT"
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Data",
+   "label": "Submitted by",
+   "reqd": 1
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted AT"
+  },
+  {
+   "fieldname": "last_event_at",
+   "fieldtype": "Datetime",
+   "label": "Last event AT"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Approval Link",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:submission_key",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table sys_app.ApprovalLink."
+}

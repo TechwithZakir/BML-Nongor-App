@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bank_txn_id",
+  "bank",
+  "account_ref",
+  "txn_date",
+  "value_date",
+  "dr_cr",
+  "amount_bdt",
+  "amount_fcy",
+  "currency_code",
+  "fx_rate_applied",
+  "narrative",
+  "lc_no_ref",
+  "facility_id",
+  "payment_request_id",
+  "match_status",
+  "ingested_at",
+  "source_batch_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_txn_id",
+   "fieldtype": "Data",
+   "label": "Bank Txn ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "banking software id"
+  },
+  {
+   "fieldname": "bank",
+   "fieldtype": "Link",
+   "label": "Bank",
+   "options": "Nongor Bank",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account_ref",
+   "fieldtype": "Data",
+   "label": "Account ref",
+   "reqd": 1,
+   "description": "own-fund account ref or facility id"
+  },
+  {
+   "fieldname": "txn_date",
+   "fieldtype": "Date",
+   "label": "Txn date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "value_date",
+   "fieldtype": "Date",
+   "label": "Value date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dr_cr",
+   "fieldtype": "Select",
+   "label": "Dr cr",
+   "options": "DR\nCR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Amount FCY",
+   "options": "currency_code"
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code"
+  },
+  {
+   "fieldname": "fx_rate_applied",
+   "fieldtype": "Float",
+   "label": "FX rate applied",
+   "precision": "3"
+  },
+  {
+   "fieldname": "narrative",
+   "fieldtype": "Small Text",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "lc_no_ref",
+   "fieldtype": "Data",
+   "label": "LC No ref",
+   "description": "reference as captured in banking software"
+  },
+  {
+   "fieldname": "facility_id",
+   "fieldtype": "Data",
+   "label": "Facility ID"
+  },
+  {
+   "fieldname": "payment_request_id",
+   "fieldtype": "Data",
+   "label": "Payment request ID"
+  },
+  {
+   "fieldname": "match_status",
+   "fieldtype": "Data",
+   "label": "Match status"
+  },
+  {
+   "fieldname": "ingested_at",
+   "fieldtype": "Datetime",
+   "label": "Ingested AT"
+  },
+  {
+   "fieldname": "source_batch_id",
+   "fieldtype": "Data",
+   "label": "Source batch ID"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Bank Transaction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:bank_txn_id",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table fin.BankTransaction."
+}

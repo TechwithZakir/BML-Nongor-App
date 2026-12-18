@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bank_code",
+  "bank_name",
+  "branch_name",
+  "swift_bic",
+  "banking_sw_ref",
+  "relationship_mgr",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_code",
+   "fieldtype": "Data",
+   "label": "Bank code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "internal prefix used in LC No, e.g. SBL"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "label": "Branch name"
+  },
+  {
+   "fieldname": "swift_bic",
+   "fieldtype": "Data",
+   "label": "SWIFT bic"
+  },
+  {
+   "fieldname": "banking_sw_ref",
+   "fieldtype": "Data",
+   "label": "Banking sw ref",
+   "description": "bank id in the banking software"
+  },
+  {
+   "fieldname": "relationship_mgr",
+   "fieldtype": "Data",
+   "label": "Relationship mgr"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is active"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Bank",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:bank_code",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table ref.Bank."
+}

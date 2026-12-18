@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "boe_no",
+  "boe_date",
+  "custom_house",
+  "assessment_date",
+  "shipment",
+  "cnf_agent",
+  "currency_code",
+  "boe_exchange_rate",
+  "rate_locked",
+  "assessable_value_bdt",
+  "recorded_within_sla",
+  "hs_check_status",
+  "status",
+  "boe_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "boe_no",
+   "fieldtype": "Data",
+   "label": "BoE No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "boe_date",
+   "fieldtype": "Date",
+   "label": "BoE date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "custom_house",
+   "fieldtype": "Data",
+   "label": "Custom house",
+   "reqd": 1,
+   "description": "e.g. CHITTAGONG, DHAKA ICD, BENAPOLE"
+  },
+  {
+   "fieldname": "assessment_date",
+   "fieldtype": "Date",
+   "label": "Assessment date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cnf_agent",
+   "fieldtype": "Link",
+   "label": "C&F agent",
+   "options": "Nongor CnF Agent"
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "boe_exchange_rate",
+   "fieldtype": "Float",
+   "label": "BoE exchange rate",
+   "precision": "6",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_locked",
+   "fieldtype": "Check",
+   "label": "Rate locked"
+  },
+  {
+   "fieldname": "assessable_value_bdt",
+   "fieldtype": "Currency",
+   "label": "Assessable value BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "recorded_within_sla",
+   "fieldtype": "Check",
+   "label": "Recorded within SLA",
+   "description": "recorded within 1 working day of assessment (KPI)"
+  },
+  {
+   "fieldname": "hs_check_status",
+   "fieldtype": "Select",
+   "label": "HS check status",
+   "options": "PENDING\nPASSED\nEXPLAINED\nBLOCKED"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "DRAFT\nASSESSED\nDUTY_PAID\nRELEASED\nCANCELLED"
+  },
+  {
+   "fieldname": "boe_lines",
+   "fieldtype": "Table",
+   "label": "BoE lines",
+   "options": "Nongor BoE Line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Bill of Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table cus.BillOfEntry."
+}

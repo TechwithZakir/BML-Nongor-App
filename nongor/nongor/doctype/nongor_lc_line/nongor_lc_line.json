@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "line_no",
+  "po_no",
+  "po_line_no",
+  "material_code",
+  "description",
+  "hs_code",
+  "quantity",
+  "uom",
+  "unit_price_fcy",
+  "line_amount_fcy",
+  "is_serialized",
+  "is_active"
+ ],
+ "fields": [
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Int",
+   "label": "Line No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "po_no",
+   "fieldtype": "Data",
+   "label": "PO No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "po_line_no",
+   "fieldtype": "Int",
+   "label": "PO line No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material_code",
+   "fieldtype": "Link",
+   "label": "Material code",
+   "options": "Nongor Material",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description",
+   "length": 200,
+   "reqd": 1
+  },
+  {
+   "fieldname": "hs_code",
+   "fieldtype": "Data",
+   "label": "HS code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Data",
+   "label": "Uom",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_price_fcy",
+   "fieldtype": "Currency",
+   "label": "Unit price FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "line_amount_fcy",
+   "fieldtype": "Data",
+   "label": "Line amount FCY"
+  },
+  {
+   "fieldname": "is_serialized",
+   "fieldtype": "Check",
+   "label": "Is serialized"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is active",
+   "description": "set 0 by amendment, never deleted"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor LC Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "description": "From v1.0 table lc.LcLine."
+}

@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "doc_type_code",
+  "doc_type_name",
+  "entity_type",
+  "is_mandatory",
+  "mandatory_for"
+ ],
+ "fields": [
+  {
+   "fieldname": "doc_type_code",
+   "fieldtype": "Data",
+   "label": "Doc type code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "doc_type_name",
+   "fieldtype": "Data",
+   "label": "Doc type name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entity_type",
+   "fieldtype": "Data",
+   "label": "Entity type",
+   "reqd": 1,
+   "description": "LC | AMENDMENT | SHIPMENT | BOE | CLEARING | CLOSURE"
+  },
+  {
+   "fieldname": "is_mandatory",
+   "fieldtype": "Check",
+   "label": "Is mandatory"
+  },
+  {
+   "fieldname": "mandatory_for",
+   "fieldtype": "Data",
+   "label": "Mandatory for",
+   "description": "e.g. 'CBU' for serial packing list"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Document Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:doc_type_code",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table ref.DocumentType."
+}

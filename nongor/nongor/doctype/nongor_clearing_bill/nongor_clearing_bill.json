@@ -1,0 +1,185 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "boe",
+  "shipment",
+  "vendor_type",
+  "sap_vendor_no",
+  "vendor_name",
+  "bill_no",
+  "bill_date",
+  "component_code",
+  "amount_bdt",
+  "vat_on_bill_bdt",
+  "demurrage_days",
+  "demurrage_cause",
+  "shared_across_lcs",
+  "sap_doc_no",
+  "payment_request",
+  "arrived_after_grn"
+ ],
+ "fields": [
+  {
+   "fieldname": "boe",
+   "fieldtype": "Link",
+   "label": "BoE",
+   "options": "Nongor Bill of Entry"
+  },
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vendor_type",
+   "fieldtype": "Select",
+   "label": "Vendor type",
+   "options": "CNF\nPORT\nSHIPPING_LINE\nTRANSPORT\nOTHER",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sap_vendor_no",
+   "fieldtype": "Data",
+   "label": "SAP vendor No"
+  },
+  {
+   "fieldname": "vendor_name",
+   "fieldtype": "Data",
+   "label": "Vendor name",
+   "length": 200,
+   "reqd": 1
+  },
+  {
+   "fieldname": "bill_no",
+   "fieldtype": "Data",
+   "label": "Bill No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bill_date",
+   "fieldtype": "Date",
+   "label": "Bill date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "component_code",
+   "fieldtype": "Link",
+   "label": "Component code",
+   "options": "Nongor Cost Component",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vat_on_bill_bdt",
+   "fieldtype": "Currency",
+   "label": "VAT on bill BDT"
+  },
+  {
+   "fieldname": "demurrage_days",
+   "fieldtype": "Int",
+   "label": "Demurrage days"
+  },
+  {
+   "fieldname": "demurrage_cause",
+   "fieldtype": "Data",
+   "label": "Demurrage cause",
+   "description": "DOCS_LATE | DUTY_FUNDING | CUSTOMS_HOLD | TRANSPORT | OTHER"
+  },
+  {
+   "fieldname": "shared_across_lcs",
+   "fieldtype": "Check",
+   "label": "Shared across lcs"
+  },
+  {
+   "fieldname": "sap_doc_no",
+   "fieldtype": "Data",
+   "label": "SAP doc No",
+   "description": "posted by Finance & Accounts quoting the same ref"
+  },
+  {
+   "fieldname": "payment_request",
+   "fieldtype": "Link",
+   "label": "Payment request",
+   "options": "Nongor Payment Request"
+  },
+  {
+   "fieldname": "arrived_after_grn",
+   "fieldtype": "Check",
+   "label": "Arrived after GRN"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Clearing Bill",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table cus.ClearingBill."
+}

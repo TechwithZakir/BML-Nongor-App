@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lc",
+  "version",
+  "opening_limit",
+  "margin_pct",
+  "margin_amount_fcy",
+  "margin_source_type",
+  "margin_account",
+  "margin_facility",
+  "retirement_route",
+  "retirement_limit",
+  "duty_funding_note",
+  "headroom_at_check_bdt",
+  "request_amount_bdt",
+  "status",
+  "prepared_by",
+  "prepared_at",
+  "confirmed_by",
+  "confirmed_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "lc",
+   "fieldtype": "Link",
+   "label": "LC",
+   "options": "Nongor LC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "reqd": 1,
+   "description": "new version per value amendment"
+  },
+  {
+   "fieldname": "opening_limit",
+   "fieldtype": "Link",
+   "label": "Opening limit",
+   "options": "Nongor Bank Limit",
+   "reqd": 1,
+   "description": "SIGHT_LC or USANCE_UPAS line used for headroom"
+  },
+  {
+   "fieldname": "margin_pct",
+   "fieldtype": "Percent",
+   "label": "Margin %",
+   "reqd": 1
+  },
+  {
+   "fieldname": "margin_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Margin amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "margin_source_type",
+   "fieldtype": "Select",
+   "label": "Margin source type",
+   "options": "OWN_FUND\nFACILITY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "margin_account",
+   "fieldtype": "Link",
+   "label": "Margin account",
+   "options": "Nongor Own Fund Account"
+  },
+  {
+   "fieldname": "margin_facility",
+   "fieldtype": "Link",
+   "label": "Margin facility",
+   "options": "Nongor Facility"
+  },
+  {
+   "fieldname": "retirement_route",
+   "fieldtype": "Select",
+   "label": "Retirement route",
+   "options": "OWN_FUND\nLTR\nUPAS\nTIME_LOAN\nDEFERRED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "retirement_limit",
+   "fieldtype": "Link",
+   "label": "Retirement limit",
+   "options": "Nongor Bank Limit"
+  },
+  {
+   "fieldname": "duty_funding_note",
+   "fieldtype": "Data",
+   "label": "Duty funding note",
+   "length": 200
+  },
+  {
+   "fieldname": "headroom_at_check_bdt",
+   "fieldtype": "Currency",
+   "label": "Headroom AT check BDT",
+   "description": "snapshot at Treasury confirmation"
+  },
+  {
+   "fieldname": "request_amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Request amount BDT"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "DRAFT\nCONFIRMED\nSUPERSEDED\nREJECTED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prepared_by",
+   "fieldtype": "Data",
+   "label": "Prepared by",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prepared_at",
+   "fieldtype": "Datetime",
+   "label": "Prepared AT"
+  },
+  {
+   "fieldname": "confirmed_by",
+   "fieldtype": "Data",
+   "label": "Confirmed by",
+   "description": "Treasury Head (confirmation also a Sommoti step)"
+  },
+  {
+   "fieldname": "confirmed_at",
+   "fieldtype": "Datetime",
+   "label": "Confirmed AT"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Funding Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table fin.FundingPlan."
+}

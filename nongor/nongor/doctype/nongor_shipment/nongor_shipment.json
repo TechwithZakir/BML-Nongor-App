@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lc",
+  "shipment_seq",
+  "shipment_no",
+  "cost_pool_id",
+  "invoice_no",
+  "invoice_date",
+  "invoice_amount_fcy",
+  "shipment_advice_date",
+  "etd",
+  "eta",
+  "vessel_name",
+  "voyage_no",
+  "transport_mode",
+  "bl_awb_no",
+  "bl_awb_date",
+  "port_of_loading",
+  "port_of_discharge",
+  "arrival_date",
+  "free_time_expiry",
+  "docs_received_date",
+  "presentation_due_date",
+  "docs_status",
+  "acceptance_date",
+  "maturity_date",
+  "retirement_date",
+  "customs_release_date",
+  "grn_status",
+  "grn_completed_date",
+  "funding_status",
+  "handover_sent_at",
+  "status",
+  "shipment_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "lc",
+   "fieldtype": "Link",
+   "label": "LC",
+   "options": "Nongor LC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment_seq",
+   "fieldtype": "Int",
+   "label": "Shipment seq",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment_no",
+   "fieldtype": "Data",
+   "label": "Shipment No",
+   "reqd": 1,
+   "unique": 1,
+   "description": "<LcNo>-S01"
+  },
+  {
+   "fieldname": "cost_pool_id",
+   "fieldtype": "Data",
+   "label": "Cost pool ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "CP-<PO>-<LC>-<ShipmentNo suffix>"
+  },
+  {
+   "fieldname": "invoice_no",
+   "fieldtype": "Data",
+   "label": "Invoice No"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice date"
+  },
+  {
+   "fieldname": "invoice_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Invoice amount FCY",
+   "options": "currency_code"
+  },
+  {
+   "fieldname": "shipment_advice_date",
+   "fieldtype": "Date",
+   "label": "Shipment advice date"
+  },
+  {
+   "fieldname": "etd",
+   "fieldtype": "Date",
+   "label": "ETD"
+  },
+  {
+   "fieldname": "eta",
+   "fieldtype": "Date",
+   "label": "ETA"
+  },
+  {
+   "fieldname": "vessel_name",
+   "fieldtype": "Data",
+   "label": "Vessel name"
+  },
+  {
+   "fieldname": "voyage_no",
+   "fieldtype": "Data",
+   "label": "Voyage No"
+  },
+  {
+   "fieldname": "transport_mode",
+   "fieldtype": "Select",
+   "label": "Transport mode",
+   "options": "SEA\nAIR\nLAND"
+  },
+  {
+   "fieldname": "bl_awb_no",
+   "fieldtype": "Data",
+   "label": "Bl awb No"
+  },
+  {
+   "fieldname": "bl_awb_date",
+   "fieldtype": "Date",
+   "label": "Bl awb date"
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Link",
+   "label": "Port of loading",
+   "options": "Nongor Port"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Link",
+   "label": "Port of discharge",
+   "options": "Nongor Port"
+  },
+  {
+   "fieldname": "arrival_date",
+   "fieldtype": "Date",
+   "label": "Arrival date"
+  },
+  {
+   "fieldname": "free_time_expiry",
+   "fieldtype": "Date",
+   "label": "Free time expiry"
+  },
+  {
+   "fieldname": "docs_received_date",
+   "fieldtype": "Date",
+   "label": "Docs received date",
+   "description": "shipping docs received at bank"
+  },
+  {
+   "fieldname": "presentation_due_date",
+   "fieldtype": "Date",
+   "label": "Presentation due date"
+  },
+  {
+   "fieldname": "docs_status",
+   "fieldtype": "Data",
+   "label": "Docs status"
+  },
+  {
+   "fieldname": "acceptance_date",
+   "fieldtype": "Date",
+   "label": "Acceptance date",
+   "description": "usance/UPAS"
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity date",
+   "description": "acceptance/deferred maturity"
+  },
+  {
+   "fieldname": "retirement_date",
+   "fieldtype": "Date",
+   "label": "Retirement date"
+  },
+  {
+   "fieldname": "customs_release_date",
+   "fieldtype": "Date",
+   "label": "Customs release date"
+  },
+  {
+   "fieldname": "grn_status",
+   "fieldtype": "Data",
+   "label": "GRN status"
+  },
+  {
+   "fieldname": "grn_completed_date",
+   "fieldtype": "Date",
+   "label": "GRN completed date"
+  },
+  {
+   "fieldname": "funding_status",
+   "fieldtype": "Data",
+   "label": "Funding status"
+  },
+  {
+   "fieldname": "handover_sent_at",
+   "fieldtype": "Datetime",
+   "label": "Handover sent AT",
+   "description": "handover package to SAP/data lake (9.4)"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status"
+  },
+  {
+   "fieldname": "shipment_lines",
+   "fieldtype": "Table",
+   "label": "Shipment lines",
+   "options": "Nongor Shipment Line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Shipment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:shipment_no",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table lc.Shipment."
+}

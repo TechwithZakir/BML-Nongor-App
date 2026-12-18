@@ -1,0 +1,182 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shipment",
+  "facility_type",
+  "limit",
+  "currency_code",
+  "amount_fcy",
+  "amount_bdt_est",
+  "approved_amount_fcy",
+  "tenor_days",
+  "status",
+  "sommoti_request_no",
+  "facility",
+  "start_date",
+  "maturity_date",
+  "interest_rate_pct",
+  "fx_rate_on_day"
+ ],
+ "fields": [
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "facility_type",
+   "fieldtype": "Select",
+   "label": "Facility type",
+   "options": "LTR\nUPAS\nTIME_LOAN\nDEFERRED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "limit",
+   "fieldtype": "Link",
+   "label": "Limit",
+   "options": "Nongor Bank Limit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_bdt_est",
+   "fieldtype": "Currency",
+   "label": "Amount BDT est",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Approved amount FCY",
+   "options": "currency_code",
+   "description": "Sommoti may approve a LOWER amount (reduce-only)"
+  },
+  {
+   "fieldname": "tenor_days",
+   "fieldtype": "Int",
+   "label": "Tenor days",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "DRAFT\nIN_APPROVAL\nRETURNED\nAPPROVED\nREJECTED\nSENT_TO_BANK\nFACILITY_LINKED\nCANCELLED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sommoti_request_no",
+   "fieldtype": "Data",
+   "label": "Sommoti request No"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Nongor Facility",
+   "description": "flows back from banking software"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start date"
+  },
+  {
+   "fieldname": "maturity_date",
+   "fieldtype": "Date",
+   "label": "Maturity date"
+  },
+  {
+   "fieldname": "interest_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Interest rate %"
+  },
+  {
+   "fieldname": "fx_rate_on_day",
+   "fieldtype": "Float",
+   "label": "FX rate on day",
+   "precision": "3"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Drawdown Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table fin.DrawdownRequest."
+}

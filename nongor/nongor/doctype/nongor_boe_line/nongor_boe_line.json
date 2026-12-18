@@ -1,0 +1,186 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "line_no",
+  "shipment_line",
+  "material_code",
+  "hs_code_lc",
+  "hs_code_material",
+  "hs_code_costing",
+  "hs_code_assessed",
+  "hs_mismatch",
+  "hs_explanation",
+  "quantity",
+  "assessable_value_bdt",
+  "cd_bdt",
+  "sd_bdt",
+  "rd_bdt",
+  "at_bdt",
+  "vat_bdt",
+  "ait_bdt",
+  "total_duty_bdt",
+  "estimated_duty_bdt",
+  "costing_estimate",
+  "variance_pct",
+  "variance_flag",
+  "variance_reason",
+  "variance_reviewed_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Int",
+   "label": "Line No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "shipment_line",
+   "fieldtype": "Link",
+   "label": "Shipment line",
+   "options": "Nongor Shipment Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material_code",
+   "fieldtype": "Data",
+   "label": "Material code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hs_code_lc",
+   "fieldtype": "Data",
+   "label": "HS code LC",
+   "reqd": 1,
+   "description": "on LC line"
+  },
+  {
+   "fieldname": "hs_code_material",
+   "fieldtype": "Data",
+   "label": "HS code material",
+   "description": "SAP material master"
+  },
+  {
+   "fieldname": "hs_code_costing",
+   "fieldtype": "Data",
+   "label": "HS code costing",
+   "description": "costing master"
+  },
+  {
+   "fieldname": "hs_code_assessed",
+   "fieldtype": "Data",
+   "label": "HS code assessed",
+   "reqd": 1,
+   "description": "by customs"
+  },
+  {
+   "fieldname": "hs_mismatch",
+   "fieldtype": "Check",
+   "label": "HS mismatch"
+  },
+  {
+   "fieldname": "hs_explanation",
+   "fieldtype": "Small Text",
+   "label": "HS explanation"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assessable_value_bdt",
+   "fieldtype": "Currency",
+   "label": "Assessable value BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cd_bdt",
+   "fieldtype": "Currency",
+   "label": "CD BDT"
+  },
+  {
+   "fieldname": "sd_bdt",
+   "fieldtype": "Currency",
+   "label": "SD BDT"
+  },
+  {
+   "fieldname": "rd_bdt",
+   "fieldtype": "Currency",
+   "label": "RD BDT"
+  },
+  {
+   "fieldname": "at_bdt",
+   "fieldtype": "Currency",
+   "label": "AT BDT"
+  },
+  {
+   "fieldname": "vat_bdt",
+   "fieldtype": "Currency",
+   "label": "VAT BDT"
+  },
+  {
+   "fieldname": "ait_bdt",
+   "fieldtype": "Currency",
+   "label": "AIT BDT"
+  },
+  {
+   "fieldname": "total_duty_bdt",
+   "fieldtype": "Data",
+   "label": "Total duty BDT"
+  },
+  {
+   "fieldname": "estimated_duty_bdt",
+   "fieldtype": "Currency",
+   "label": "Estimated duty BDT",
+   "description": "from ref.CostingEstimate at BoE rate"
+  },
+  {
+   "fieldname": "costing_estimate",
+   "fieldtype": "Link",
+   "label": "Costing estimate",
+   "options": "Nongor Costing Estimate"
+  },
+  {
+   "fieldname": "variance_pct",
+   "fieldtype": "Percent",
+   "label": "Variance %",
+   "description": "(actual - estimate)/estimate*100"
+  },
+  {
+   "fieldname": "variance_flag",
+   "fieldtype": "Check",
+   "label": "Variance flag",
+   "description": "|variance| > tolerance"
+  },
+  {
+   "fieldname": "variance_reason",
+   "fieldtype": "Small Text",
+   "label": "Variance reason",
+   "description": "mandatory when flagged"
+  },
+  {
+   "fieldname": "variance_reviewed_by",
+   "fieldtype": "Data",
+   "label": "Variance reviewed by"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor BoE Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "description": "From v1.0 table cus.BoeLine."
+}

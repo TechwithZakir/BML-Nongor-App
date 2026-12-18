@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shipment",
+  "discrepancy_code",
+  "description",
+  "notified_date",
+  "fee_fcy",
+  "fee_currency",
+  "fee_bdt",
+  "fee_borne_by",
+  "root_cause",
+  "decision",
+  "sommoti_request_no",
+  "agent_run_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "discrepancy_code",
+   "fieldtype": "Link",
+   "label": "Discrepancy code",
+   "options": "Nongor Discrepancy Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "notified_date",
+   "fieldtype": "Date",
+   "label": "Notified date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fee_fcy",
+   "fieldtype": "Currency",
+   "label": "Fee FCY",
+   "options": "currency_code"
+  },
+  {
+   "fieldname": "fee_currency",
+   "fieldtype": "Data",
+   "label": "Fee currency"
+  },
+  {
+   "fieldname": "fee_bdt",
+   "fieldtype": "Currency",
+   "label": "Fee BDT"
+  },
+  {
+   "fieldname": "fee_borne_by",
+   "fieldtype": "Select",
+   "label": "Fee borne by",
+   "options": "SUPPLIER\nBUTTERFLY\nPENDING",
+   "reqd": 1
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Data",
+   "label": "Root cause",
+   "description": "SUPPLIER_DOC | FORWARDER | BANK | INTERNAL | OTHER"
+  },
+  {
+   "fieldname": "decision",
+   "fieldtype": "Select",
+   "label": "Decision",
+   "options": "PENDING\nACCEPTED\nREJECTED"
+  },
+  {
+   "fieldname": "sommoti_request_no",
+   "fieldtype": "Data",
+   "label": "Sommoti request No",
+   "description": "LC.DISCREPANCY"
+  },
+  {
+   "fieldname": "agent_run_id",
+   "fieldtype": "Data",
+   "label": "Agent run ID",
+   "description": "AI document-check suggestion that found it (if any)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Discrepancy",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table lc.Discrepancy."
+}

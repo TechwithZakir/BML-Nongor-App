@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "esl_id",
+  "shipment",
+  "source_document",
+  "total_units",
+  "status",
+  "validation_json",
+  "uploaded_by",
+  "uploaded_at",
+  "sent_to_sap_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "esl_id",
+   "fieldtype": "Data",
+   "label": "Esl ID",
+   "reqd": 1,
+   "unique": 1,
+   "description": "ESL-<ShipmentNo>"
+  },
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Link",
+   "label": "Source document",
+   "options": "Nongor Document",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_units",
+   "fieldtype": "Int",
+   "label": "Total units",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "VALIDATING\nVALIDATED\nREJECTED\nSENT_TO_SAP\nCLOSED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "validation_json",
+   "fieldtype": "JSON",
+   "label": "Validation json",
+   "description": "per-model count check, duplicates, SNs already in SAP"
+  },
+  {
+   "fieldname": "uploaded_by",
+   "fieldtype": "Data",
+   "label": "Uploaded by",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uploaded_at",
+   "fieldtype": "Datetime",
+   "label": "Uploaded AT"
+  },
+  {
+   "fieldname": "sent_to_sap_at",
+   "fieldtype": "Datetime",
+   "label": "Sent to SAP AT"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Expected Serial List",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:esl_id",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table lc.ExpectedSerialList."
+}

@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lc_line",
+  "quantity",
+  "invoice_unit_price_fcy",
+  "invoice_amount_fcy",
+  "lot_batch_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "lc_line",
+   "fieldtype": "Link",
+   "label": "LC line",
+   "options": "Nongor LC Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "precision": "3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "invoice_unit_price_fcy",
+   "fieldtype": "Currency",
+   "label": "Invoice unit price FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "invoice_amount_fcy",
+   "fieldtype": "Data",
+   "label": "Invoice amount FCY"
+  },
+  {
+   "fieldname": "lot_batch_ref",
+   "fieldtype": "Data",
+   "label": "Lot batch ref",
+   "description": "CKD/SKD/RM supplier lot/kit/batch (7.4)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Shipment Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "description": "From v1.0 table lc.ShipmentLine."
+}

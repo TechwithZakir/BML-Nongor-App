@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "migration_batch",
+  "lc_no",
+  "bank_code",
+  "sap_vendor_no",
+  "tenor",
+  "tenor_days",
+  "currency_code",
+  "lc_amount_fcy",
+  "undrawn_fcy",
+  "opened_date",
+  "latest_shipment_date",
+  "expiry_date",
+  "goods_type",
+  "product_category",
+  "pi_no",
+  "irc_no",
+  "live_reason",
+  "validation_errors",
+  "posted_lc_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "migration_batch",
+   "fieldtype": "Link",
+   "label": "Migration batch",
+   "options": "Nongor Migration Batch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lc_no",
+   "fieldtype": "Data",
+   "label": "LC No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_code",
+   "fieldtype": "Data",
+   "label": "Bank code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sap_vendor_no",
+   "fieldtype": "Data",
+   "label": "SAP vendor No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenor",
+   "fieldtype": "Data",
+   "label": "Tenor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenor_days",
+   "fieldtype": "Int",
+   "label": "Tenor days"
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lc_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "LC amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "undrawn_fcy",
+   "fieldtype": "Currency",
+   "label": "Undrawn FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "opened_date",
+   "fieldtype": "Date",
+   "label": "Opened date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "Latest shipment date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "goods_type",
+   "fieldtype": "Data",
+   "label": "Goods type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "product_category",
+   "fieldtype": "Data",
+   "label": "Product category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pi_no",
+   "fieldtype": "Data",
+   "label": "Pi No"
+  },
+  {
+   "fieldname": "irc_no",
+   "fieldtype": "Data",
+   "label": "Irc No"
+  },
+  {
+   "fieldname": "live_reason",
+   "fieldtype": "Data",
+   "label": "Live reason",
+   "reqd": 1,
+   "description": "OPEN | DOCS_UNRETIRED | LOAN_OUTSTANDING | GOODS_NOT_RECEIVED"
+  },
+  {
+   "fieldname": "validation_errors",
+   "fieldtype": "Long Text",
+   "label": "Validation errors"
+  },
+  {
+   "fieldname": "posted_lc_id",
+   "fieldtype": "Data",
+   "label": "Posted LC ID"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Migration LC Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "From v1.0 table mig.LcRegister."
+}

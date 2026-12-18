@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_text",
+  "doc_type_code",
+  "is_waivable",
+  "sort_order"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Data",
+   "label": "Item code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_text",
+   "fieldtype": "Small Text",
+   "label": "Item text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "doc_type_code",
+   "fieldtype": "Link",
+   "label": "Doc type code",
+   "options": "Nongor Document Type"
+  },
+  {
+   "fieldname": "is_waivable",
+   "fieldtype": "Check",
+   "label": "Is waivable"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort order",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Checklist Template Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "description": "From v1.0 table ref.ChecklistTemplateItem."
+}

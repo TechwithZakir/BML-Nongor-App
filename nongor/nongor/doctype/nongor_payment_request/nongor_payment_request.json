@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_ref",
+  "cost_pool",
+  "lc",
+  "shipment",
+  "boe_id",
+  "component_code",
+  "currency_code",
+  "amount_fcy",
+  "amount_bdt_est",
+  "funding_source_type",
+  "own_fund_account",
+  "facility",
+  "treasury_confirmed_by",
+  "treasury_confirmed_at",
+  "treasury_solution_ref",
+  "status",
+  "bank_txn"
+ ],
+ "fields": [
+  {
+   "fieldname": "payment_ref",
+   "fieldtype": "Data",
+   "label": "Payment ref",
+   "reqd": 1,
+   "unique": 1,
+   "description": "PAY-2027-000123"
+  },
+  {
+   "fieldname": "cost_pool",
+   "fieldtype": "Link",
+   "label": "Cost pool",
+   "options": "Nongor Cost Pool",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lc",
+   "fieldtype": "Link",
+   "label": "LC",
+   "options": "Nongor LC"
+  },
+  {
+   "fieldname": "shipment",
+   "fieldtype": "Link",
+   "label": "Shipment",
+   "options": "Nongor Shipment"
+  },
+  {
+   "fieldname": "boe_id",
+   "fieldtype": "Data",
+   "label": "BoE ID",
+   "description": "FK added in V006"
+  },
+  {
+   "fieldname": "component_code",
+   "fieldtype": "Link",
+   "label": "Component code",
+   "options": "Nongor Cost Component",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Data",
+   "label": "Currency code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Amount FCY",
+   "options": "currency_code"
+  },
+  {
+   "fieldname": "amount_bdt_est",
+   "fieldtype": "Currency",
+   "label": "Amount BDT est",
+   "reqd": 1
+  },
+  {
+   "fieldname": "funding_source_type",
+   "fieldtype": "Select",
+   "label": "Funding source type",
+   "options": "OWN_FUND\nFACILITY",
+   "reqd": 1
+  },
+  {
+   "fieldname": "own_fund_account",
+   "fieldtype": "Link",
+   "label": "Own fund account",
+   "options": "Nongor Own Fund Account"
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Nongor Facility"
+  },
+  {
+   "fieldname": "treasury_confirmed_by",
+   "fieldtype": "Data",
+   "label": "Treasury confirmed by",
+   "description": "Principle 2: confirmed before bank instruction"
+  },
+  {
+   "fieldname": "treasury_confirmed_at",
+   "fieldtype": "Datetime",
+   "label": "Treasury confirmed AT"
+  },
+  {
+   "fieldname": "treasury_solution_ref",
+   "fieldtype": "Data",
+   "label": "Treasury solution ref",
+   "description": "CEO approval happens in treasury solution (existing flow)"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "DRAFT\nCHECKED\nFUNDING_CONFIRMED\nSENT_TO_TREASURY\nAPPROVED\nPAID\nREJECTED\nCANCELLED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bank_txn",
+   "fieldtype": "Link",
+   "label": "Bank Txn",
+   "options": "Nongor Bank Transaction"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor Payment Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:payment_ref",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table fin.PaymentRequest."
+}

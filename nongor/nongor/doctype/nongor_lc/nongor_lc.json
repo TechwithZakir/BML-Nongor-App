@@ -1,0 +1,384 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "application_no",
+  "lc_no",
+  "record_type",
+  "lc_category",
+  "tenor",
+  "tenor_days",
+  "tenor_basis",
+  "issuing_bank",
+  "advising_bank",
+  "confirming_bank",
+  "supplier",
+  "currency_code",
+  "lc_amount_fcy",
+  "original_amount_fcy",
+  "tolerance_plus_pct",
+  "tolerance_minus_pct",
+  "incoterm",
+  "port_of_loading",
+  "port_of_discharge",
+  "partial_shipment",
+  "transshipment",
+  "latest_shipment_date",
+  "expiry_date",
+  "expiry_place",
+  "presentation_days",
+  "goods_type",
+  "product_category",
+  "pi_no",
+  "pi_date",
+  "irc_no",
+  "irc_expiry",
+  "insurance_company",
+  "insurance_cover_note_no",
+  "ucp_version",
+  "serial_list_required",
+  "lc_level_cost_pool_id",
+  "status",
+  "sommoti_request_no",
+  "opened_date",
+  "bank_submitted_at",
+  "closed_date",
+  "cancel_reason",
+  "migration_batch_id",
+  "remarks",
+  "lc_lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "application_no",
+   "fieldtype": "Data",
+   "label": "Application No",
+   "reqd": 1,
+   "unique": 1,
+   "description": "LCA-yyyy-nnnn, created on first save"
+  },
+  {
+   "fieldname": "lc_no",
+   "fieldtype": "Data",
+   "label": "LC No",
+   "description": "<BankCode><bank LC no>, set when bank issues"
+  },
+  {
+   "fieldname": "record_type",
+   "fieldtype": "Select",
+   "label": "Record type",
+   "options": "NEW\nMIGRATED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lc_category",
+   "fieldtype": "Select",
+   "label": "LC category",
+   "options": "IMPORT\nLOCAL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenor",
+   "fieldtype": "Select",
+   "label": "Tenor",
+   "options": "SIGHT\nUSANCE\nUPAS\nDEFERRED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenor_days",
+   "fieldtype": "Int",
+   "label": "Tenor days"
+  },
+  {
+   "fieldname": "tenor_basis",
+   "fieldtype": "Data",
+   "label": "Tenor basis",
+   "description": "BL_DATE | ACCEPTANCE | INVOICE_DATE"
+  },
+  {
+   "fieldname": "issuing_bank",
+   "fieldtype": "Link",
+   "label": "Issuing bank",
+   "options": "Nongor Bank",
+   "reqd": 1
+  },
+  {
+   "fieldname": "advising_bank",
+   "fieldtype": "Data",
+   "label": "Advising bank",
+   "length": 200
+  },
+  {
+   "fieldname": "confirming_bank",
+   "fieldtype": "Data",
+   "label": "Confirming bank",
+   "length": 200
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Nongor Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency_code",
+   "fieldtype": "Link",
+   "label": "Currency code",
+   "options": "Nongor Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lc_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "LC amount FCY",
+   "options": "currency_code",
+   "reqd": 1,
+   "description": "current value (after approved amendments)"
+  },
+  {
+   "fieldname": "original_amount_fcy",
+   "fieldtype": "Currency",
+   "label": "Original amount FCY",
+   "options": "currency_code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tolerance_plus_pct",
+   "fieldtype": "Percent",
+   "label": "Tolerance plus %"
+  },
+  {
+   "fieldname": "tolerance_minus_pct",
+   "fieldtype": "Percent",
+   "label": "Tolerance minus %"
+  },
+  {
+   "fieldname": "incoterm",
+   "fieldtype": "Data",
+   "label": "Incoterm",
+   "reqd": 1
+  },
+  {
+   "fieldname": "port_of_loading",
+   "fieldtype": "Link",
+   "label": "Port of loading",
+   "options": "Nongor Port"
+  },
+  {
+   "fieldname": "port_of_discharge",
+   "fieldtype": "Link",
+   "label": "Port of discharge",
+   "options": "Nongor Port"
+  },
+  {
+   "fieldname": "partial_shipment",
+   "fieldtype": "Check",
+   "label": "Partial shipment"
+  },
+  {
+   "fieldname": "transshipment",
+   "fieldtype": "Check",
+   "label": "Transshipment"
+  },
+  {
+   "fieldname": "latest_shipment_date",
+   "fieldtype": "Date",
+   "label": "Latest shipment date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expiry_place",
+   "fieldtype": "Data",
+   "label": "Expiry place"
+  },
+  {
+   "fieldname": "presentation_days",
+   "fieldtype": "Int",
+   "label": "Presentation days"
+  },
+  {
+   "fieldname": "goods_type",
+   "fieldtype": "Select",
+   "label": "Goods type",
+   "options": "CBU\nSKD\nCKD\nRM\nCOMP\nSPARE\nMACH\nMIXED",
+   "reqd": 1
+  },
+  {
+   "fieldname": "product_category",
+   "fieldtype": "Data",
+   "label": "Product category",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pi_no",
+   "fieldtype": "Data",
+   "label": "Pi No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pi_date",
+   "fieldtype": "Date",
+   "label": "Pi date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "irc_no",
+   "fieldtype": "Data",
+   "label": "Irc No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "irc_expiry",
+   "fieldtype": "Date",
+   "label": "Irc expiry",
+   "reqd": 1
+  },
+  {
+   "fieldname": "insurance_company",
+   "fieldtype": "Data",
+   "label": "Insurance company"
+  },
+  {
+   "fieldname": "insurance_cover_note_no",
+   "fieldtype": "Data",
+   "label": "Insurance cover note No"
+  },
+  {
+   "fieldname": "ucp_version",
+   "fieldtype": "Data",
+   "label": "Ucp version"
+  },
+  {
+   "fieldname": "serial_list_required",
+   "fieldtype": "Check",
+   "label": "Serial list required",
+   "description": "CBU: packing list with serials (A7)"
+  },
+  {
+   "fieldname": "lc_level_cost_pool_id",
+   "fieldtype": "Data",
+   "label": "LC level cost pool ID",
+   "description": "CP-<PO>-<LC>-S00 (LC-level holding pool)"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "label": "Status"
+  },
+  {
+   "fieldname": "sommoti_request_no",
+   "fieldtype": "Data",
+   "label": "Sommoti request No",
+   "description": "LC.OPEN request"
+  },
+  {
+   "fieldname": "opened_date",
+   "fieldtype": "Date",
+   "label": "Opened date"
+  },
+  {
+   "fieldname": "bank_submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Bank submitted AT"
+  },
+  {
+   "fieldname": "closed_date",
+   "fieldtype": "Date",
+   "label": "Closed date"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancel reason"
+  },
+  {
+   "fieldname": "migration_batch_id",
+   "fieldtype": "Data",
+   "label": "Migration batch ID"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "lc_lines",
+   "fieldtype": "Table",
+   "label": "LC lines",
+   "options": "Nongor LC Line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nongor",
+ "name": "Nongor LC",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Nongor Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Nongor User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:application_no",
+ "naming_rule": "By fieldname",
+ "description": "From v1.0 table lc.LetterOfCredit."
+}
